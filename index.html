@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -6,6 +7,7 @@
 <title>StepByStep – English A2</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#fff;--ink:#3c3c3c;--mute:#777;--card:#fff;--stone:#e5e5e5;--line:#e2e2e2;--g:#4fc23a;--gd:#3a9a29;--b:#22a7f0;--sun:#ffc800;--sunink:#4a3b00;--ok:#4fc23a;--bad:#ff4b4b}
@@ -88,6 +90,7 @@ var OLD=[
  v:[['bread','bröd'],['egg','ägg'],['water','vatten'],['apple','äpple'],['milk','mjölk'],['cheese','ost']],
  q:[{t:'fill',s:'She ___ milk every day.',o:['drinks','drink','drinking'],a:'drinks'},{t:'order',w:'I like apples'}]}
 ];
+
 var G=[
 {sec:'Greetings',id:'g1',n:'Hello',sv:'Hej och hej då',e:'👋',text:'{Hello|Hej}! {Hi|Tjena}, Tom! {Welcome|Välkommen} to my home. Now it is late. {Goodbye|Hej då}! {Bye|Hejdå}! {See you later|Vi ses senare}. {Take care|Ta hand om dig}! See you {soon|snart}.',
  v:[['hello','hej'],['hi','tjena'],['welcome','välkommen'],['goodbye','hej då'],['bye','hejdå'],['see you later','vi ses senare'],['take care','ta hand om dig'],['soon','snart']],
@@ -105,6 +108,7 @@ var G=[
  v:[['how','hur'],['fine','bra'],['great','jättebra'],['tired','trött'],['happy','glad'],['bad','dålig'],['okay','okej'],['and you','och du']],
  q:[{t:'fill',s:'How ___ you?',o:['are','is','am'],a:'are'},{t:'order',w:'I am fine thanks'}]}
 ];
+
 OLD[1].sec='Family';OLD[1].id='fam';OLD[2].sec='Food';OLD[2].id='food';
 var U=G.concat(OLD.slice(1));
 function blank(){return{done:{},xp:0,streak:0,last:''}}
@@ -195,6 +199,7 @@ function celebrate(){
  },bi*450)});
  setTimeout(function(){box.remove()},4200);
 }
+
 function end(i,u,ok,tot){
  var xp=ok*10,today=new Date().toDateString();
  if(S.last!=today){var y=new Date(Date.now()-864e5).toDateString();S.streak=S.last==y?S.streak+1:1;S.last=today}
@@ -202,12 +207,46 @@ function end(i,u,ok,tot){
  shell(100,'<div class="big">'+mascot(110)+'</div><h2 style="text-align:center;margin:8px 0">Enheten är klar!</h2><p class="note">Du hade '+ok+' av '+tot+' rätt och fick '+xp+' poäng.</p><button class="btn" id="b">Till stigen</button><button class="btn alt" id="r">Gör om enheten</button>');
  document.getElementById('b').onclick=home;document.getElementById('r').onclick=function(){lesson(i)};
 }
+
 function loginView(msg){
- app.innerHTML='<header><h1>StepByStep</h1></header><div class="card"><h2 style="margin-bottom:8px">Logga in</h2><p class="note" style="text-align:left;margin:0 0 12px">Skriv din e-post så sparas dina framsteg. Använd samma e-post nästa gång för att fortsätta där du slutade.</p><label for="em" style="font-weight:800">E-post</label><input id="em" type="email" autocomplete="email" inputmode="email" style="width:100%;padding:12px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><div class="fb no" id="er" aria-live="polite">'+(msg||'')+'</div><button class="btn" id="li">Logga in</button></div><p class="note">Dina framsteg sparas bara i den här webbläsaren. E-posten verifieras inte.</p>';
- var go=function(){var v=document.getElementById('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return loginView('Skriv en giltig e-postadress, till exempel namn@mail.se.');load(v);home()};
- document.getElementById('li').onclick=go;
+ app.innerHTML='<header><h1>StepByStep</h1></header><div class="card"><h2 style="margin-bottom:8px">Logga in</h2><p class="note" style="text-align:left;margin:0 0 12px">Skriv din e-post så sparas dina framsteg. Använd samma e-post nästa gång för att fortsätta där du slutade.</p><label for="em" style="font-weight:800">E-post</label><input id="em" type="email" autocomplete="email" inputmode="email" style="width:100%;padding:12px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><div id="turnstile-container" style="margin-top:16px"></div><div class="fb no" id="er" aria-live="polite"></div><button class="btn" id="li" disabled>Logga in</button></div><p class="note">Dina framsteg sparas bara i den här webbläsaren. E-posten verifieras inte.</p>';
+ var btn=document.getElementById('li'),er=document.getElementById('er'),container=document.getElementById('turnstile-container'),token='',widget,busy=false;
+ er.textContent=msg||'';
+ function reset(message){token='';btn.disabled=true;er.textContent=message;if(widget!==undefined&&window.turnstile)turnstile.reset(widget)}
+ function init(attempt){
+  if(!container.isConnected)return;
+  if(!window.turnstile){if(attempt>=75){er.textContent='Kunde inte ladda säkerhetskontrollen. Ladda om sidan.';return}setTimeout(function(){init(attempt+1)},200);return}
+  try{
+   widget=turnstile.render(container,{
+    sitekey:'0x4AAAAAAGZ5mweotA_BvTgr',theme:'auto',size:'flexible',
+    callback:function(t){token=t;btn.disabled=busy;er.textContent=''},
+    'expired-callback':function(){reset('Verifieringen har gått ut. Försök igen.')},
+    'timeout-callback':function(){reset('Verifieringen tog för lång tid.')},
+    'error-callback':function(){token='';btn.disabled=true;er.textContent='Säkerhetskontrollen misslyckades.'}
+   });
+  }catch(e){er.textContent='Kunde inte starta säkerhetskontrollen.'}
+ }
+ var go=async function(){
+  if(busy)return;
+  var v=document.getElementById('em').value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){er.textContent='Skriv en giltig e-postadress.';return}
+  if(!token){er.textContent='Slutför säkerhetskontrollen först.';return}
+  busy=true;btn.disabled=true;btn.textContent='Verifierar...';
+  var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},15000);
+  try{
+   var r=await fetch('https://stepbystep-api.gustav-v-persson.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token}),signal:controller.signal});
+   var data=await r.json();
+   if(!r.ok||data.success!==true)throw new Error('Verification failed');
+   if(!container.isConnected)return;
+   turnstile.remove(widget);load(v);home();
+  }catch(e){if(container.isConnected)reset('Verifieringen misslyckades. Försök igen.')}
+  finally{clearTimeout(timeout);busy=false;btn.textContent='Logga in';btn.disabled=!token}
+ };
+ btn.onclick=go;
  document.getElementById('em').onkeydown=function(e){if(e.key=='Enter')go()};
+ init(0);
 }
+
 function nav(a){return'<nav class="nav" aria-label="Meny"><button data-n="home" class="'+(a=='home'?'on':'')+'"'+(a=='home'?' aria-current="page"':'')+'><span>🏠</span>Hem</button><button data-n="txt" class="'+(a=='txt'?'on':'')+'"'+(a=='txt'?' aria-current="page"':'')+'><span>📖</span>Text</button><button data-n="set" class="'+(a=='set'?'on':'')+'"'+(a=='set'?' aria-current="page"':'')+'><span>⚙️</span>Inställningar</button></nav>'}
 function bindNav(){app.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){var n=b.dataset.n;n=='home'?home():n=='txt'?textPage():settings()}})}
 var T=[
@@ -230,6 +269,7 @@ function openText(j){
  app.querySelectorAll('.w').forEach(function(b){b.onclick=function(){say(b.textContent);document.getElementById('tip').textContent='“'+b.textContent+'” = '+b.dataset.t}});
  document.getElementById('bk').onclick=textPage;
 }
+
 function settings(){
  app.innerHTML='<header><h1>Inställningar</h1></header><div class="card" style="margin-top:16px"><b>Inloggad som</b><div style="color:var(--mute);word-break:break-all">'+esc(EM)+'</div><button class="btn alt" id="lo">Logga ut</button></div><div class="card" style="margin-top:14px"><b>Dina framsteg</b><div style="color:var(--mute)">⭐ '+S.xp+' poäng · 🔥 '+S.streak+' dagar i rad · '+Object.keys(S.done).length+' lektioner klara</div><button class="btn alt" id="ob-re">Gör om välkomstfrågorna</button></div>'+nav('set');
  bindNav();
@@ -251,6 +291,7 @@ var OBQ=[
 {k:'level',q:'Vilken nivå vill du börja på?',note:'A1 och mer kommer senare!',o:[['🌿','A2 – Grundläggande','Enkla samtal och vardagsengelska','A2']]},
 {k:'goal',q:'Vad är ditt huvudmål?',o:[['🎓','Skolan & betyg','','school'],['✈️','Resor & vardagssnack','','travel'],['🎮','Gaming, filmer & internet','','gaming_media'],['🎉','Bara för skojs skull','','fun']]}
 ];
+
 function obDone(){var o=rd(OB_KEY);return!!(o&&o.source&&o.level&&o.goal)}
 function onboarding(n,ans){
  n=n||0;ans=ans||{};var q=OBQ[n];
@@ -258,6 +299,7 @@ function onboarding(n,ans){
  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){b.classList.add('sel');ans[q.k]=q.o[+b.dataset.j][3];setTimeout(function(){if(n<OBQ.length-1)onboarding(n+1,ans);else{wr(OB_KEY,{source:ans.source,level:ans.level,goal:ans.goal});start()}},150)}});
  var bk=document.getElementById('ob-back');if(bk)bk.onclick=function(){onboarding(n-1,ans)};
 }
+
 function start(){var cur=rd('sbs:cur');if(cur){load(cur);home()}else loginView()}
 if(obDone())start();else onboarding();
 </script>
