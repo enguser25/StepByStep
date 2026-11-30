@@ -155,19 +155,19 @@ function quiz(i,u){
  var vs=shuf(u.v),Q=[],a=vs[0],b=vs[1];
  Q.push({t:'mc',s:'Vad betyder “'+a[0]+'” på svenska?',o:shuf([a[1]].concat(shuf(u.v.filter(function(x){return x!=a})).slice(0,2).map(function(x){return x[1]}))),a:a[1]});
  Q.push({t:'listen',w:b[0],o:shuf([b[0]].concat(shuf(u.v.filter(function(x){return x!=b})).slice(0,2).map(function(x){return x[0]}))),a:b[0]});
- Q=shuf(Q.concat(u.q));
+ Q=shuf(Q.concat(u.q)).map(function(x){return Object.assign({},x,{seen:false})});
  var n=0,ok=0,total=Q.length;
  (function ask(){
   if(n>=Q.length)return end(i,u,ok,total);
-  var q=Q[n],pct=45+n/Q.length*50,sel=null,built=[],done=false,body='';
-  if(q.t=='order'){body='<h2 style="margin-bottom:6px">Sätt orden i rätt ordning</h2><p class="note" style="text-align:left;margin:0">Bygg meningen på engelska.</p><div class="built" id="bt" aria-label="Din mening"></div><div class="pool" id="pl"></div>'}
+  var q=Q[n],pct=45+n/Q.length*50,sel=null,built=[],done=false,body='',rep=q.seen?'<p class="note" style="text-align:left;margin:0 0 6px;color:var(--b);font-weight:800">🔄 Repetition av misstag</p>':'';
+  if(q.t=='order'){body=rep+'<h2 style="margin-bottom:6px">Sätt orden i rätt ordning</h2><p class="note" style="text-align:left;margin:0">Bygg meningen på engelska.</p><div class="built" id="bt" aria-label="Din mening"></div><div class="pool" id="pl"></div>'}
   else{
    var h=q.t=='listen'?'Lyssna och välj ordet':q.t=='fill'?'Fyll i det som saknas':'Välj rätt svar';
-   body='<h2 style="margin-bottom:12px">'+h+'</h2>'+(q.t=='listen'?'<button class="sp" id="sp" aria-label="Lyssna">🔊</button>':'<div class="card" style="font-size:20px">'+esc(q.s)+'</div>')+'<div class="opts" id="ops">'+q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>';
+   body=rep+'<h2 style="margin-bottom:12px">'+h+'</h2>'+(q.t=='listen'?'<button class="sp" id="sp" aria-label="Lyssna">🔊</button>':'<div class="card" style="font-size:20px">'+esc(q.s)+'</div>')+'<div class="opts" id="ops">'+q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>';
   }
   shell(pct,body+'<div class="fb" id="fb" aria-live="polite"></div><button class="btn" id="ck" disabled>Kolla</button>');
   var ck=document.getElementById('ck'),fb=document.getElementById('fb');
-  function finish(good,ans){done=true;if(good&&!q.seen)ok++;if(!good&&!q.seen)Q.push(q);q.seen=true;fb.className='fb '+(good?'ok':'no');fb.textContent=good?'Rätt!':'Rätt svar: '+ans;ck.textContent='Fortsätt';ck.disabled=false;ck.onclick=function(){n++;ask()}}
+  function finish(good,ans){done=true;if(good&&!q.seen)ok++;if(!good&&!q.seen)Q.push(Object.assign({},q,{seen:true}));fb.className='fb '+(good?'ok':'no');fb.textContent=good?'Rätt!':'Rätt svar: '+ans;ck.textContent='Fortsätt';ck.disabled=false;ck.onclick=function(){n++;ask()}}
   if(q.t=='order'){
    var words=q.w.split(' '),pool=shuf(words.map(function(x,j){return{x:x,j:j}})),bt=document.getElementById('bt'),pl=document.getElementById('pl');
    var draw=function(){bt.innerHTML='';pl.innerHTML='';
