@@ -94,6 +94,9 @@ main{padding-bottom:110px}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 18px;color:var(--mute);font-size:13px;font-weight:800}
 .nav button span{font-size:24px;line-height:1.2}
 .nav button.on{color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}
+.ob-b{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;font-size:18px}
+.ob-b small{display:block;font-weight:700;color:var(--mute);font-size:14px}
+.ob-e{font-size:30px;line-height:1}
 </style>
 </head>
 <body>
@@ -257,8 +260,21 @@ document.addEventListener('keydown',function(e){
  if(k=='i'){e.preventDefault();TS=Math.min(2,+(TS+.15).toFixed(2));zoomTxt()}
  else if(k=='o'){e.preventDefault();TS=1;zoomTxt()}
 });
-var cur=rd('sbs:cur');
-if(cur){load(cur);home()}else loginView();
+var OB_KEY='stepbystep_onboarding';
+var OBQ=[
+{k:'source',q:'Hur hittade du StepByStep?',o:[['📱','TikTok / YouTube','','tiktok_youtube'],['🤝','Av en kompis','','friend'],['🔎','Google / Sökning','','search'],['✨','Annat','','other']]},
+{k:'level',q:'Vilken nivå vill du börja på?',note:'B1 & B2 kommer snart!',o:[['🌱','A1 – Helt nybörjare','Grundläggande ord och fraser','A1'],['🌿','A2 – Grundläggande','Enkla samtal och vardagsengelska','A2']]},
+{k:'goal',q:'Vad är ditt huvudmål?',o:[['🎓','Skolan & betyg','','school'],['✈️','Resor & vardagssnack','','travel'],['🎮','Gaming, filmer & internet','','gaming_media'],['🎉','Bara för skojs skull','','fun']]}
+];
+function obDone(){var o=rd(OB_KEY);return!!(o&&o.source&&o.level&&o.goal)}
+function onboarding(n,ans){
+ n=n||0;ans=ans||{};var q=OBQ[n];
+ app.innerHTML='<div class="top" style="margin-top:8px"><div class="bar"><i style="width:'+Math.round((n+1)/OBQ.length*100)+'%"></i></div></div><p class="note" style="text-align:left;margin:0">Steg '+(n+1)+' av '+OBQ.length+'</p><h2 style="font-size:26px;margin:6px 0 6px">'+q.q+'</h2><div class="opts">'+q.o.map(function(o,j){return'<button class="opt ob-b" data-j="'+j+'"><span class="ob-e">'+o[0]+'</span><span><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('')+'</div>'+(q.note?'<p class="note" style="font-size:14px">'+q.note+'</p>':'')+(n>0?'<button class="w" id="ob-back" style="display:block;margin:14px auto 0;color:var(--mute)">Tillbaka</button>':'');
+ app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){b.classList.add('sel');ans[q.k]=q.o[+b.dataset.j][3];setTimeout(function(){if(n<OBQ.length-1)onboarding(n+1,ans);else{wr(OB_KEY,{source:ans.source,level:ans.level,goal:ans.goal});start()}},150)}});
+ var bk=document.getElementById('ob-back');if(bk)bk.onclick=function(){onboarding(n-1,ans)};
+}
+function start(){var cur=rd('sbs:cur');if(cur){load(cur);home()}else loginView()}
+if(obDone())start();else onboarding();
 </script>
 </body>
 </html>
