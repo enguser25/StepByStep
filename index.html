@@ -53,6 +53,50 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ob-b small{display:block;font-weight:700;color:var(--mute);font-size:14px}
 .ob-e{font-size:30px;line-height:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ .lesson-path{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:28px;
+ padding:30px 0;
+}
+
+.lesson-node{
+ width:76px;
+ height:68px;
+ border:0;
+ border-radius:50%;
+ background:var(--stone);
+ box-shadow:0 7px 0 var(--line);
+ font-size:30px;
+ font-weight:900;
+ color:var(--mute);
+ transition:transform .15s;
+}
+
+.lesson-node.completed{
+ background:var(--g);
+ box-shadow:0 7px 0 var(--gd);
+ color:white;
+}
+
+.lesson-node:nth-child(4n+2){
+ transform:translateX(48px);
+}
+
+.lesson-node:nth-child(4n+4){
+ transform:translateX(-48px);
+}
+
+.lesson-node:active:not(:disabled){
+ margin-top:4px;
+ margin-bottom:-4px;
+}
+
+.lesson-node:disabled{
+ cursor:default;
+ opacity:.65;
+}
 </style>
 </head>
 <body>
@@ -104,13 +148,23 @@ function home(){
 
  <h2 class="sec">✈️ At the Airport</h2>
 
- <button class="opt" id="lesson1" style="width:100%;margin-top:16px">
-  ✈️ Lesson 1 – Checking In
- </button>
+ <div class="lesson-path">
 
- <button class="opt" id="lesson2" style="width:100%;margin-top:16px">
-  🧳 Lesson 2 – Security Check
- </button>
+  <button class="lesson-node" id="lesson1"
+   title="Lesson 1 – Checking In"
+   aria-label="Lesson 1 – Checking In">★</button>
+
+  <button class="lesson-node" id="lesson2"
+   title="Lesson 2 – Security Check"
+   aria-label="Lesson 2 – Security Check">📖</button>
+
+  <button class="lesson-node" disabled>🔒</button>
+
+  <button class="lesson-node" disabled>🔒</button>
+
+  <button class="lesson-node" disabled>🔒</button>
+
+ </div>
 
  ${nav('home')}
  `;
@@ -124,15 +178,12 @@ function home(){
   ()=>startLesson(lesson2,'airport2','Security Check');
 
  [
-  ['lesson1','airport1','Lesson 1 – Checking In'],
-  ['lesson2','airport2','Lesson 2 – Security Check']
- ].forEach(([id,key,title])=>{
+  ['lesson1','airport1'],
+  ['lesson2','airport2']
+ ].forEach(([id,key])=>{
   if(S.done[key]){
-   const button=document.getElementById(id);
-   button.style.background='var(--g)';
-   button.style.borderColor='var(--gd)';
-   button.style.color='#fff';
-   button.textContent='✓ '+title;
+   document.getElementById(id)
+    .classList.add('completed');
   }
  });
 }
