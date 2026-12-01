@@ -325,7 +325,40 @@ function checkLessonAnswer(){
  btn.textContent='Fortsätt';
  btn.onclick=showQuestion;
 }
-celebrate()
+ function celebrate(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+ const colors=['#4fc23a','#ffc800','#22a7f0','#ff4b4b','#a855f7'];
+
+ for(let i=0;i<100;i++){
+  const p=document.createElement('div');
+  p.style.cssText=`
+   position:fixed;
+   left:50%;
+   top:40%;
+   width:9px;
+   height:9px;
+   border-radius:2px;
+   background:${colors[i%colors.length]};
+   pointer-events:none;
+   z-index:9999;
+  `;
+  document.body.appendChild(p);
+
+  const angle=Math.random()*Math.PI*2;
+  const distance=100+Math.random()*350;
+  const x=Math.cos(angle)*distance;
+  const y=Math.sin(angle)*distance;
+
+  const animation=p.animate([
+   {transform:'translate(0,0)',opacity:1},
+   {transform:`translate(${x}px,${y}px) rotate(360deg)`,opacity:1,offset:0.5},
+   {transform:`translate(${x}px,${y+300}px) rotate(720deg)`,opacity:0}
+  ],{duration:1800+Math.random()*700});
+
+  animation.onfinish=()=>p.remove();
+ }
+}
 function finishLesson(){
  const firstCompletion=!S.done.airport1;
  S.done.airport1=true;
@@ -353,6 +386,7 @@ function finishLesson(){
  `;
 
  document.getElementById('finish').onclick=home;
+ celebrate();
 }
  function loginView(msg){
  app.innerHTML='<header><h1>StepByStep</h1></header><div class="card"><h2 style="margin-bottom:8px">Logga in</h2><p class="note" style="text-align:left;margin:0 0 12px">Skriv din e-post så sparas dina framsteg. Använd samma e-post nästa gång för att fortsätta där du slutade.</p><label for="em" style="font-weight:800">E-post</label><input id="em" type="email" autocomplete="email" inputmode="email" style="width:100%;padding:12px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><div id="turnstile-container" style="margin-top:16px"></div><div class="fb no" id="er" aria-live="polite"></div><button class="btn" id="li" disabled>Logga in</button></div><p class="note">Dina framsteg sparas bara i den här webbläsaren. E-posten verifieras inte.</p>';
