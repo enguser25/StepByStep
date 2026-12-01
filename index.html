@@ -281,11 +281,19 @@ function isClose(given,expected){
  }
  return d[a.length][b.length]===1;
 }
- function checkLessonAnswer(){
- const q=lessonQueue.shift();
+function checkLessonAnswer(){
+ const q=lessonQueue[0];
  const correct=selectedAnswer===q.answer;
  const fb=document.getElementById('feedback');
  const btn=document.getElementById('checkAnswer');
+
+ if(!correct && q.type==='Build a Sentence' && isClose(selectedAnswer,q.answer)){
+  fb.style.color='#e5b900';
+  fb.textContent='Nära! Försök rätta din mening.';
+  return;
+ }
+
+ lessonQueue.shift();
 
  app.querySelectorAll('.answer,#sentence button,#wordBank button').forEach(b=>{
   b.disabled=true;
@@ -298,13 +306,8 @@ function isClose(given,expected){
  }else{
   lessonMistakes++;
   lessonQueue.push(q);
- if(q.type==='Build a Sentence' && isClose(selectedAnswer,q.answer)){
- fb.style.color='#e5b900';
- fb.textContent='Nästan! Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
-}else{
- fb.style.color='var(--bad)';
- fb.textContent='Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
-}
+  fb.style.color='var(--bad)';
+  fb.textContent='Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
  }
 
  document.querySelector('.bar i').style.width=
