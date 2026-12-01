@@ -152,6 +152,57 @@ const lesson1=[
 ];
 
 let lessonQueue=[];
+ const lesson2=[
+ // VOCABULARY
+ {type:'Vocabulary',q:'Vad betyder security?',audio:'Security',
+ options:['Säkerhet','Bagage','Biljett'],answer:'Säkerhet'},
+
+ {type:'Vocabulary',q:'Vad betyder carry-on bag?',audio:'Carry-on bag',
+ options:['Handbagage','Pass','Jacka'],answer:'Handbagage'},
+
+ {type:'Vocabulary',q:'Vad betyder tray?',audio:'Tray',
+ options:['Bricka','Väska','Skor'],answer:'Bricka'},
+
+ // CONVERSATION
+ {type:'Conversation',q:'Is this your bag?',
+ audio:'Is this your bag?',
+ options:['Yes, it is.','I am from Sweden.','It is nine o’clock.'],
+ answer:'Yes, it is.'},
+
+ {type:'Conversation',q:'Are you ready?',
+ audio:'Are you ready?',
+ options:['Yes, I am.','It is my passport.','I have two brothers.'],
+ answer:'Yes, I am.'},
+
+ {type:'Conversation',q:'Do you need help?',
+ audio:'Do you need help?',
+ options:['Yes, please.','It is blue.','My flight is tomorrow.'],
+ answer:'Yes, please.'},
+
+ // PRACTICE
+ {type:'Practice',q:'Vad heter jacka på engelska?',
+ options:['Jacket','Shoes','Bag'],answer:'Jacket'},
+
+ {type:'Practice',q:'These are my ___.',
+ options:['shoes','jacket','passport'],answer:'shoes'},
+
+ {type:'Practice',q:'Vilken mening betyder "Jag är redo"?',
+ options:['I am ready.','I am tired.','I am late.'],
+ answer:'I am ready.'},
+
+ // BUILD A SENTENCE
+ {type:'Build a Sentence',q:'Det här är min väska.',
+ words:['This','is','my','bag','your','are'],
+ answer:'This is my bag'},
+
+ {type:'Build a Sentence',q:'Jag behöver hjälp.',
+ words:['I','need','help','am','have'],
+ answer:'I need help'},
+
+ {type:'Build a Sentence',q:'Var är mina skor?',
+ words:['Where','are','my','shoes','is','your'],
+ answer:'Where are my shoes'}
+];
 let lessonCorrect=0;
 let lessonMistakes=0;
 let selectedAnswer=null;
