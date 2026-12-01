@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -10,7 +9,7 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fff;--ink:#3c3c3c;--mute:#777;--card:#fff;--stone:#e5e5e5;--line:#e2e2e2;--g:#4fc23a;--gd:#3a9a29;--b:#22a7f0;--sun:#ffc800;--sunink:#4a3b00;--ok:#4fc23a;--bad:#ff4b4b}
+--bg:#fff;--ink:#3c3c3c;--mute:#777;--card:#fff;--stone:#e5e5e5;--line:#e2e2e2;--g:#4fc23a;--gd:#3a9a29;--b:#22a7f0;--sun:#ffc800;--ok:#4fc23a;--bad:#ff4b4b}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131f24;--ink:#f1f7fb;--mute:#8ea3ad;--card:#1b2a31;--stone:#2b3d46;--line:#37464f;--ok:#4fcf92;--bad:#ff7b7b;color-scheme:dark}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -23,19 +22,12 @@ header h1{color:var(--g);font-size:30px}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ban{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:20px;padding:14px 18px;margin:16px 0 8px;box-shadow:0 5px 0 var(--gd)}
-.ban small{display:block;opacity:.92;font-weight:700}.ban b{font-size:22px;font-weight:900}
-.path{position:relative;display:flex;flex-direction:column;gap:26px;padding:18px 0 20px}
-.step{display:flex;justify-content:center}
-.stone{width:96px;height:96px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;text-align:center;line-height:1.15;box-shadow:0 8px 0 var(--gd)}
-.stone b{font-size:30px;display:block}
-.stone.done{background:var(--sun);color:var(--sunink);box-shadow:0 8px 0 #d9a800}
-.stone.lock{background:var(--stone);color:var(--mute);cursor:not-allowed;box-shadow:0 8px 0 var(--line)}
-.stone:not(.lock):active{transform:translateY(6px);box-shadow:0 2px 0 var(--gd)}
+.ban small{display:block;opacity:.92;font-weight:700}
+.ban b{font-size:22px;font-weight:900}
 .note{color:var(--mute);text-align:center;margin-top:8px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .bar{flex:1;height:16px;background:var(--stone);border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:8px;transition:width .3s}
-.x{background:none;border:0;font-size:24px;padding:4px 8px}
 .card{background:var(--card);border-radius:20px;padding:20px;border:2px solid var(--line);border-bottom-width:5px}
 .read{font-size:calc(20px*var(--ts,1));line-height:1.9}
 .w{border-bottom:2px dotted var(--b);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0;font-size:inherit}
@@ -44,19 +36,11 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
 .btn:disabled{background:var(--stone);color:var(--mute);box-shadow:0 5px 0 var(--line);cursor:not-allowed}
 .btn.alt{background:var(--card);color:var(--b);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.flash{min-height:150px;display:grid;place-items:center;text-align:center;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:34px;cursor:pointer;width:100%;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:20px}
-.flash small{display:block;font:400 15px Nunito,sans-serif;color:var(--mute);margin-top:8px}
 .opts{display:grid;gap:10px;margin-top:16px}
-.opt,.chip{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;text-align:left;font-weight:800}
-.opt.sel,.chip.sel{border-color:var(--b);background:color-mix(in srgb,var(--b) 14%,var(--card))}
-.opt.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 16%,var(--card))}
-.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
-.built,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px 0}
-.built{border-bottom:2px solid var(--line);margin-bottom:10px}
-.chip{padding:8px 12px;text-align:center}
-.fb{margin-top:14px;font-weight:800;min-height:26px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
-.big{font-size:56px;text-align:center}.big svg{display:block;margin:0 auto}
-.sp{background:none;border:2px solid var(--b);border-bottom-width:4px;color:var(--b);border-radius:50%;width:44px;height:44px}
+.opt{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;text-align:left;font-weight:800}
+.opt.sel{border-color:var(--b);background:color-mix(in srgb,var(--b) 14%,var(--card))}
+.fb{margin-top:14px;font-weight:800;min-height:26px}
+.fb.no{color:var(--bad)}
 .sec{display:flex;align-items:center;gap:12px;font-size:22px;margin:10px 0 0;text-align:center;justify-content:center}
 .sec::before,.sec::after{content:"";flex:1;height:2px;background:var(--line)}
 .lv{background:var(--g);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900;vertical-align:1px}
@@ -68,144 +52,27 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ob-b{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;font-size:18px}
 .ob-b small{display:block;font-weight:700;color:var(--mute);font-size:14px}
 .ob-e{font-size:30px;line-height:1}
-.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-.cf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cf-fall linear forwards}
-.bx{position:absolute;width:6px;height:6px;border-radius:50%;animation:bx-go .9s ease-out forwards}
-@keyframes cf-fall{to{transform:translateY(110vh) rotate(720deg)}}
-@keyframes bx-go{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.cf,.cf i,.bx{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-var OLD=[
-{n:'Greetings',sv:'Hälsningar',e:'👋',text:'Hi! My {name|namn} is Anna. I am {from|från} Sweden. Nice to {meet|träffa} you! How are you? I am fine, {thanks|tack}.',
- v:[['hello','hej'],['goodbye','hej då'],['please','snälla'],['thanks','tack'],['name','namn'],['friend','vän']],
- q:[{t:'fill',s:'My name ___ Anna.',o:['is','are','am'],a:'is'},{t:'order',w:'Nice to meet you'}]},
-{n:'Family',sv:'Familj',e:'👨‍👩‍👧',text:'This is my {family|familj}. I have a {mother|mamma}, a {father|pappa} and a {sister|syster}. My {brother|bror} is {tall|lång}.',
- v:[['mother','mamma'],['father','pappa'],['sister','syster'],['brother','bror'],['grandmother','mormor / farmor'],['child','barn']],
- q:[{t:'fill',s:'I ___ two brothers.',o:['have','has','am'],a:'have'},{t:'order',w:'She is my sister'}]},
-{n:'Food',sv:'Mat',e:'🍎',text:'I {eat|äter} {breakfast|frukost} at seven. I like {bread|bröd} and {eggs|ägg}. For lunch I {drink|dricker} {water|vatten}.',
- v:[['bread','bröd'],['egg','ägg'],['water','vatten'],['apple','äpple'],['milk','mjölk'],['cheese','ost']],
- q:[{t:'fill',s:'She ___ milk every day.',o:['drinks','drink','drinking'],a:'drinks'},{t:'order',w:'I like apples'}]}
-];
 
-var G=[
-{sec:'Greetings',id:'g1',n:'Hello',sv:'Hej och hej då',e:'👋',text:'{Hello|Hej}! {Hi|Tjena}, Tom! {Welcome|Välkommen} to my home. Now it is late. {Goodbye|Hej då}! {Bye|Hejdå}! {See you later|Vi ses senare}. {Take care|Ta hand om dig}! See you {soon|snart}.',
- v:[['hello','hej'],['hi','tjena'],['welcome','välkommen'],['goodbye','hej då'],['bye','hejdå'],['see you later','vi ses senare'],['take care','ta hand om dig'],['soon','snart']],
- q:[{t:'fill',s:'___ to my home!',o:['Welcome','Goodbye','Sorry'],a:'Welcome'},{t:'order',w:'See you later'}]},
-{id:'g2',n:'Your name',sv:'Namn och var du kommer ifrån',e:'🙋',text:'{Hello|Hej}! {My|Mitt} {name|namn} is Anna. What is {your|ditt} name? I am Tom. {Where|Var} are you {from|ifrån}? I am from Sweden. Which {country|land}? Sweden! It is {nice|trevligt} to {meet|träffa} you.',
- v:[['name','namn'],['my','min / mitt'],['your','din / ditt'],['where','var'],['from','från'],['country','land'],['nice','trevlig'],['meet','träffa']],
- q:[{t:'fill',s:'I am ___ Sweden.',o:['from','in','of'],a:'from'},{t:'order',w:'What is your name'}]},
-{id:'g3',n:'Polite',sv:'Artiga ord',e:'🙏',text:'{Excuse me|Ursäkta}, can I sit here? {Yes|Ja}, {please|snälla / varsågod}. {Thank you|Tack så mycket}! {You are welcome|Varsågod}. {Sorry|Förlåt}, {no|nej}, my bag is here. {Thanks|Tack} anyway.',
- v:[['please','snälla'],['thank you','tack så mycket'],['thanks','tack'],['sorry','förlåt'],['excuse me','ursäkta'],['you are welcome','varsågod'],['yes','ja'],['no','nej']],
- q:[{t:'fill',s:'Thank you! – You are ___.',o:['welcome','sorry','please'],a:'welcome'},{t:'order',w:'Excuse me please'}]},
-{id:'g4',n:'Day & night',sv:'Hälsningar under dagen',e:'🌙',text:'{Good morning|God morgon}! It is {early|tidigt}. I have class {today|idag}. {Good afternoon|God eftermiddag}! {Good evening|God kväll}, it is {late|sent}. {Good night|God natt}! See you {tomorrow|imorgon}.',
- v:[['good morning','god morgon'],['good afternoon','god eftermiddag'],['good evening','god kväll'],['good night','god natt'],['early','tidig'],['late','sen'],['today','idag'],['tomorrow','imorgon']],
- q:[{t:'fill',s:'Good ___! I go to bed now.',o:['night','morning','afternoon'],a:'night'},{t:'order',w:'See you tomorrow'}]},
-{id:'g5',n:'How are you?',sv:'Hur mår du?',e:'😊',text:'{How|Hur} are you? I am {fine|bra}, thanks. {And you|Och du}? I am {great|jättebra}! My brother is {tired|trött}. My sister is {happy|glad}. My day is {okay|okej}, not {bad|dålig}.',
- v:[['how','hur'],['fine','bra'],['great','jättebra'],['tired','trött'],['happy','glad'],['bad','dålig'],['okay','okej'],['and you','och du']],
- q:[{t:'fill',s:'How ___ you?',o:['are','is','am'],a:'are'},{t:'order',w:'I am fine thanks'}]}
-];
-
-OLD[1].sec='Family';OLD[1].id='fam';OLD[2].sec='Food';OLD[2].id='food';
-var U=G.concat(OLD.slice(1));
 function blank(){return{done:{},xp:0,streak:0,last:''}}
 var EM='',S=blank();
+var app=document.getElementById('app');
+
 function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(em){EM=em;var all=rd('sbs:users')||{},old=rd('sbs');S=Object.assign(blank(),all[em]||(Object.keys(all).length==0&&old?old:{}));if(Object.keys(S.done).some(function(k){return/^\d+$/.test(k)}))S.done={};save()}
 function save(){if(!EM)return;var all=rd('sbs:users')||{};all[EM]=S;wr('sbs:users',all);wr('sbs:cur',EM)}
-var $=function(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
-var app=document.getElementById('app');
-function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
 function home(){
- var h='<header><h1>StepByStep</h1><div class="stats"><span title="Poäng">⭐ '+S.xp+'</span><span title="Dagar i rad">🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><div class="path">';
- U.forEach(function(u,i){var open=i==0||S.done[U[i-1].id],d=S.done[u.id];if(u.sec)h+='<h2 class="sec">'+u.sec+'</h2>';
-  h+='<div class="step" style="transform:translateX('+[0,-46,0,46][i%4]+'px)"><button class="stone '+(d?'done':open?'':'lock')+'" data-i="'+i+'" '+(open?'':'aria-disabled="true" aria-label="Låst: '+u.n+'"')+'><span><b>'+(d?'✓':open?u.e:'🔒')+'</b>'+u.n+'</span></button></div>'});
- h+='</div><p class="note">Fler enheter kommer.</p>'+nav('home');
- app.innerHTML=h;bindNav();
- app.querySelectorAll('.stone').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(i==0||S.done[U[i-1].id])lesson(i)}});
-}
-
-function shell(p,inner){
- app.innerHTML='<div class="top"><button class="x" aria-label="Avsluta lektionen">✕</button><div class="bar"><i style="width:'+p+'%"></i></div></div>'+inner;
- app.querySelector('.x').onclick=home;
-}
-
-function lesson(i){reading(i,U[i])}
-
-function reading(i,u){
- var t=esc(u.text).replace(/\{([^|]+)\|([^}]+)\}/g,'<button class="w" data-t="$2">$1</button>');
- shell(5,'<h2 style="margin-bottom:6px">'+u.n+' · '+u.sv+'</h2><p class="note" style="text-align:left;margin:0 0 14px">Läs texten. Tryck på ett understruket ord för att se vad det betyder.</p><div class="card read">'+t+'</div><div class="tip" id="tip" aria-live="polite"></div><button class="btn" id="go">Nästa: ord</button>');
- app.querySelectorAll('.w').forEach(function(b){b.onclick=function(){say(b.textContent);document.getElementById('tip').textContent='“'+b.textContent+'” = '+b.dataset.t}});
- document.getElementById('go').onclick=function(){cards(i,u,0)};
-}
-
-function cards(i,u,k,flip){
- var w=u.v[k];
- shell(10+k*8,'<h2 style="margin-bottom:14px">Ord ('+(k+1)+'/'+u.v.length+')</h2><button class="flash" id="fl">'+(flip?w[1]+'<small>svenska</small>':w[0]+'<small>engelska · tryck för att vända</small>')+'</button><div style="display:flex;gap:10px;margin-top:12px"><button class="sp" id="sp" aria-label="Lyssna">🔊</button></div><button class="btn">'+(k<u.v.length-1?'Nästa ord':'Börja övningarna')+'</button>');
- document.getElementById('fl').onclick=function(){cards(i,u,k,!flip)};
- document.getElementById('sp').onclick=function(){say(w[0])};
- app.querySelector('.btn').onclick=function(){k<u.v.length-1?cards(i,u,k+1):quiz(i,u)};
- if(!flip)say(w[0]);
-}
-
-function quiz(i,u){
- var vs=shuf(u.v),Q=[],a=vs[0],b=vs[1];
- Q.push({t:'mc',s:'Vad betyder “'+a[0]+'” på svenska?',o:shuf([a[1]].concat(shuf(u.v.filter(function(x){return x!=a})).slice(0,2).map(function(x){return x[1]}))),a:a[1]});
- Q.push({t:'listen',w:b[0],o:shuf([b[0]].concat(shuf(u.v.filter(function(x){return x!=b})).slice(0,2).map(function(x){return x[0]}))),a:b[0]});
- Q=shuf(Q.concat(u.q)).map(function(x){return Object.assign({},x,{seen:false})});
- var n=0,ok=0,total=Q.length;
- (function ask(){
-  if(n>=Q.length)return end(i,u,ok,total);
-  var q=Q[n],pct=45+n/Q.length*50,sel=null,built=[],done=false,body='',rep=q.seen?'<p class="note" style="text-align:left;margin:0 0 6px;color:var(--b);font-weight:800">🔄 Repetition av misstag</p>':'';
-  if(q.t=='order'){body=rep+'<h2 style="margin-bottom:6px">Sätt orden i rätt ordning</h2><p class="note" style="text-align:left;margin:0">Bygg meningen på engelska.</p><div class="built" id="bt" aria-label="Din mening"></div><div class="pool" id="pl"></div>'}
-  else{
-   var h=q.t=='listen'?'Lyssna och välj ordet':q.t=='fill'?'Fyll i det som saknas':'Välj rätt svar';
-   body=rep+'<h2 style="margin-bottom:12px">'+h+'</h2>'+(q.t=='listen'?'<button class="sp" id="sp" aria-label="Lyssna">🔊</button>':'<div class="card" style="font-size:20px">'+esc(q.s)+'</div>')+'<div class="opts" id="ops">'+q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>';
-  }
-  shell(pct,body+'<div class="fb" id="fb" aria-live="polite"></div><button class="btn" id="ck" disabled>Kolla</button>');
-  var ck=document.getElementById('ck'),fb=document.getElementById('fb');
-  function finish(good,ans){done=true;if(good&&!q.seen)ok++;if(!good&&!q.seen)Q.push(Object.assign({},q,{seen:true}));fb.className='fb '+(good?'ok':'no');fb.textContent=good?'Rätt!':'Rätt svar: '+ans;ck.textContent='Fortsätt';ck.disabled=false;ck.onclick=function(){n++;ask()}}
-  if(q.t=='order'){
-   var words=q.w.split(' '),pool=shuf(words.map(function(x,j){return{x:x,j:j}})),bt=document.getElementById('bt'),pl=document.getElementById('pl');
-   var draw=function(){bt.innerHTML='';pl.innerHTML='';
-    built.forEach(function(c,p){var e=$('<button class="chip">'+c.x+'</button>');e.onclick=function(){if(done)return;built.splice(p,1);pool.push(c);draw()};bt.appendChild(e)});
-    pool.forEach(function(c,p){var e=$('<button class="chip">'+c.x+'</button>');e.onclick=function(){if(done)return;pool.splice(p,1);built.push(c);draw()};pl.appendChild(e)});
-    ck.disabled=done?false:pool.length>0};
-   draw();
-   ck.onclick=function(){finish(built.map(function(c){return c.x}).join(' ')==q.w,q.w+'.')};
-  }else{
-   if(q.t=='listen'){var sp=document.getElementById('sp');sp.onclick=function(){say(q.w)};say(q.w)}
-   var ops=app.querySelectorAll('.opt');
-   ops.forEach(function(o){o.onclick=function(){if(done)return;ops.forEach(function(x){x.classList.remove('sel')});o.classList.add('sel');sel=q.o[+o.dataset.j];ck.disabled=false}});
-   ck.onclick=function(){var good=sel==q.a;ops.forEach(function(o){var v=q.o[+o.dataset.j];if(v==q.a)o.classList.add('ok');else if(o.classList.contains('sel'))o.classList.add('no')});finish(good,q.a)};
-  }
- })();
-}
-
-function celebrate(){
- var box=document.createElement('div');box.className='cf';document.body.appendChild(box);
- var cols=['#4fc23a','#22a7f0','#ffc800','#ff4b4b','#ff86c8','#9b6bff'];
- for(var k=0;k<70;k++){var c=document.createElement('i');c.style.left=Math.random()*100+'%';c.style.background=cols[k%cols.length];c.style.animationDuration=(2.2+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*.6)+'s';box.appendChild(c)}
- [[.25,.3],[.75,.25],[.5,.5]].forEach(function(p,bi){setTimeout(function(){
-  for(var j=0;j<26;j++){var d=document.createElement('span');d.className='bx';var a=Math.random()*Math.PI*2,r=70+Math.random()*90;
-   d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';d.style.background=cols[j%cols.length];d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r+'px');box.appendChild(d)}
- },bi*450)});
- setTimeout(function(){box.remove()},4200);
-}
-
-function end(i,u,ok,tot){
- var xp=ok*10,today=new Date().toDateString();
- if(S.last!=today){var y=new Date(Date.now()-864e5).toDateString();S.streak=S.last==y?S.streak+1:1;S.last=today}
- S.xp+=xp;S.done[u.id]=true;save();celebrate();
- shell(100,'<div class="big">'+mascot(110)+'</div><h2 style="text-align:center;margin:8px 0">Enheten är klar!</h2><p class="note">Du hade '+ok+' av '+tot+' rätt och fick '+xp+' poäng.</p><button class="btn" id="b">Till stigen</button><button class="btn alt" id="r">Gör om enheten</button>');
- document.getElementById('b').onclick=home;document.getElementById('r').onclick=function(){lesson(i)};
+ app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span title="Poäng">⭐ '+S.xp+'</span><span title="Dagar i rad">🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div>'+nav('home');
+ bindNav();
 }
 
 function loginView(msg){
@@ -249,6 +116,7 @@ function loginView(msg){
 
 function nav(a){return'<nav class="nav" aria-label="Meny"><button data-n="home" class="'+(a=='home'?'on':'')+'"'+(a=='home'?' aria-current="page"':'')+'><span>🏠</span>Hem</button><button data-n="txt" class="'+(a=='txt'?'on':'')+'"'+(a=='txt'?' aria-current="page"':'')+'><span>📖</span>Text</button><button data-n="set" class="'+(a=='set'?'on':'')+'"'+(a=='set'?' aria-current="page"':'')+'><span>⚙️</span>Inställningar</button></nav>'}
 function bindNav(){app.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){var n=b.dataset.n;n=='home'?home():n=='txt'?textPage():settings()}})}
+
 var T=[
 {k:'Berättelse',t:'The lost umbrella',sv:'Det borttappade paraplyet',e:'☔',text:'It is a rainy morning. Mia walks to work. She sees a {red|röd} {umbrella|paraply} on a bench. Nobody is there. Mia {waits|väntar} for ten minutes. Then an old man runs to the bench. “That is my umbrella!” he says. He is very {happy|glad}. “Thank you for waiting,” he says. Mia {smiles|ler}. At work, she {feels|känner sig} good. It is a small thing, but it is a good {start|början} to the day.'},
 {k:'Fakta',t:'Honey bees',sv:'Honungsbin',e:'🐝',text:'{Honey|Honung} bees are small {insects|insekter}. They live in a {hive|bikupa}. A hive can have more than 20,000 bees. Each hive has one {queen|drottning}. She {lays|lägger} {eggs|ägg} every day. The {worker bees|arbetsbina} {collect|samlar} {nectar|nektar} from flowers. They make {honey|honung} from the nectar. Bees also help {plants|växter} grow, because they carry {pollen|pollen} from one flower to another. Many fruits and vegetables {need|behöver} bees.'},
@@ -257,11 +125,13 @@ var T=[
 {k:'Fakta',lv:'Intermediate',t:'Sleep',sv:'Sömn',e:'😴',text:'Sleep is very {important|viktigt} for our body and our brain. Most {adults|vuxna} need about seven to nine hours of sleep every night. Children and teenagers need more. While we sleep, the body {rests|vilar} and {repairs|reparerar} itself. The brain also {sorts|sorterar} the things we learned during the day, so we can {remember|komma ihåg} them better. When we do not sleep enough, it is {difficult|svårt} to {concentrate|koncentrera sig}, and we feel {tired|trötta} and sometimes {angry|arga}. There are some simple ways to sleep better. Go to bed at the same time every night. Do not use your phone for an hour before bed. Keep your bedroom dark, {quiet|tyst} and not too warm.'},
 {k:'Argumenterande text',lv:'Intermediate',t:'Working from home',sv:'Att arbeta hemifrån',e:'💻',text:'Many people now {work|arbetar} from home, and I think this is a good {idea|idé}. First, you save {time|tid} and {money|pengar}. You do not need to {travel|resa} to the office every day, so you do not pay for the bus or the {petrol|bensin}. Second, you can {organise|organisera} your day in a way that {suits|passar} you. For example, you can take a walk at lunch, or start work early and finish early. Third, it is often quieter at home, so it is {easier|lättare} to concentrate. Of course, working from home also has {problems|problem}. Some people feel {lonely|ensamma}, and it can be hard to {separate|skilja} work and free time. But I believe the {advantages|fördelar} are bigger than the {disadvantages|nackdelar}. A good {solution|lösning} is to work at home three days and at the office two days.'}
 ];
+
 function textPage(){
  app.innerHTML='<header><h1>Text</h1></header><div class="opts" style="margin-top:16px">'+T.map(function(x,j){return(j==0||(T[j-1].lv||'Easy')!=(x.lv||'Easy')?'<h2 class="sec">'+(x.lv||'Easy')+' texts</h2>':'')+'<button class="opt" data-j="'+j+'" style="display:flex;gap:14px;align-items:center"><span style="font-size:34px">'+x.e+'</span><span><small style="color:var(--mute)">'+x.k+'</small> <span class="lv'+(x.lv?' i':'')+'">'+(x.lv||'Easy')+'</span><br><b>'+x.t+'</b><br><small style="color:var(--mute)">'+x.sv+'</small></span></button>'}).join('')+'</div>'+nav('txt');
  bindNav();
  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){openText(+b.dataset.j)}});
 }
+
 function openText(j){
  var x=T[j],t=esc(x.text).replace(/\{([^|]+)\|([^}]+)\}/g,'<button class="w" data-t="$2">$1</button>');
  app.innerHTML='<header><h1>'+x.t+'</h1></header><p class="note" style="text-align:left;margin:14px 0 10px">'+x.k+' · '+(x.lv||'Easy')+' · Tryck på ett understruket ord för att se vad det betyder.</p><div class="card read">'+t+'</div><div class="tip" id="tip" aria-live="polite"></div><button class="btn alt" id="bk">Tillbaka till texterna</button>'+nav('txt');
@@ -276,7 +146,9 @@ function settings(){
  document.getElementById('lo').onclick=function(){try{localStorage.removeItem('sbs:cur')}catch(e){}EM='';S=blank();loginView()};
  document.getElementById('ob-re').onclick=function(){try{localStorage.removeItem(OB_KEY)}catch(e){}onboarding()};
 }
+
 function mascot(s){s=s||56;return'<svg width="'+s+'" height="'+s+'" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="44" rx="16" fill="#fff"/><rect x="6" y="46" width="52" height="12" rx="6" fill="#3a9a29" opacity=".25"/><circle cx="24" cy="32" r="8" fill="#e9f7e5" stroke="#3a9a29" stroke-width="2"/><circle cx="42" cy="32" r="8" fill="#e9f7e5" stroke="#3a9a29" stroke-width="2"/><circle cx="26" cy="33" r="4" fill="#222"/><circle cx="44" cy="33" r="4" fill="#222"/><path d="M26 46q7 6 14 0" stroke="#3a9a29" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 14l4-9 4 9z" fill="#ffc800"/></svg>'}
+
 var TS=1;
 function zoomTxt(){document.documentElement.style.setProperty('--ts',TS)}
 document.addEventListener('keydown',function(e){
@@ -285,6 +157,7 @@ document.addEventListener('keydown',function(e){
  if(k=='i'){e.preventDefault();TS=Math.min(2,+(TS+.15).toFixed(2));zoomTxt()}
  else if(k=='o'){e.preventDefault();TS=1;zoomTxt()}
 });
+
 var OB_KEY='stepbystep_onboarding';
 var OBQ=[
 {k:'source',q:'Hur hittade du StepByStep?',o:[['📱','TikTok / YouTube','','tiktok_youtube'],['🤝','Av en kompis','','friend'],['🔎','Google / Sökning','','search'],['✨','Annat','','other']]},
@@ -303,11 +176,13 @@ function onboarding(n,ans){
 function start(){var cur=rd('sbs:cur');if(cur){load(cur);home()}else loginView()}
 if(obDone())start();else onboarding();
 </script>
+
 <!-- Cloudflare Web Analytics -->
 <script type="module"
 src="https://static.cloudflareinsights.com/beacon.min.js"
 data-cf-beacon='{"token":"d788e637d0e440868e3b6dde8fe5ec90"}'>
 </script>
 <!-- End Cloudflare Web Analytics -->
+
 </body>
 </html>
