@@ -71,7 +71,7 @@ function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
 function home(){
- app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span title="Poäng">⭐ '+S.xp+'</span><span title="Dagar i rad">🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div>'+nav('home');
+ app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span>⭐ '+S.xp+'</span><span>🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><h2 class="sec">✈️ At the Airport</h2>'+nav('home');
  bindNav();
 }
 
