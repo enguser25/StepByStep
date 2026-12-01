@@ -263,7 +263,25 @@ function renderWords(){
  document.getElementById('checkAnswer').disabled=!sentence.length;
 }
 
-function checkLessonAnswer(){
+function isClose(given,expected){
+ const a=given.split(' ');
+ const b=expected.split(' ');
+ const d=Array.from({length:a.length+1},(_,i)=>
+  Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0)
+ );
+
+ for(let i=1;i<=a.length;i++){
+  for(let j=1;j<=b.length;j++){
+   d[i][j]=Math.min(
+    d[i-1][j]+1,
+    d[i][j-1]+1,
+    d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)
+   );
+  }
+ }
+ return d[a.length][b.length]===1;
+}
+ function checkLessonAnswer(){
  const q=lessonQueue.shift();
  const correct=selectedAnswer===q.answer;
  const fb=document.getElementById('feedback');
@@ -280,8 +298,13 @@ function checkLessonAnswer(){
  }else{
   lessonMistakes++;
   lessonQueue.push(q);
-  fb.style.color='var(--bad)';
-  fb.textContent='Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
+ if(q.type==='Build a Sentence' && isClose(selectedAnswer,q.answer)){
+ fb.style.color='#e5b900';
+ fb.textContent='Nästan! Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
+}else{
+ fb.style.color='var(--bad)';
+ fb.textContent='Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
+}
  }
 
  document.querySelector('.bar i').style.width=
