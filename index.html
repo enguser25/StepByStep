@@ -85,19 +85,57 @@ speechSynthesis.getVoices();
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
 function home(){
- app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span>⭐ '+S.xp+'</span><span>🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><h2 class="sec">✈️ At the Airport</h2><button class="opt" id="lesson1" style="width:100%;margin-top:16px">✈️ Lesson 1 – Checking In</button>'+nav('home');
+ app.innerHTML=`
+ <header>
+  <h1>StepByStep</h1>
+  <div class="stats">
+   <span>⭐ ${S.xp}</span>
+   <span>🔥 ${S.streak}</span>
+  </div>
+ </header>
+
+ <div class="ban">
+  ${mascot()}
+  <div>
+   <small>Nivå A2</small>
+   <b>Ett steg i taget</b>
+  </div>
+ </div>
+
+ <h2 class="sec">✈️ At the Airport</h2>
+
+ <button class="opt" id="lesson1" style="width:100%;margin-top:16px">
+  ✈️ Lesson 1 – Checking In
+ </button>
+
+ <button class="opt" id="lesson2" style="width:100%;margin-top:16px">
+  🧳 Lesson 2 – Security Check
+ </button>
+
+ ${nav('home')}
+ `;
+
  bindNav();
- document.getElementById('lesson1').onclick=startLesson;
 
-if(S.done.airport1){
- const button=document.getElementById('lesson1');
- button.style.background='var(--g)';
- button.style.borderColor='var(--gd)';
- button.style.color='#fff';
- button.textContent='✓ Lesson 1 – Checking In';
-}
-}
+ document.getElementById('lesson1').onclick=
+  ()=>startLesson(lesson1,'airport1','Checking In');
 
+ document.getElementById('lesson2').onclick=
+  ()=>startLesson(lesson2,'airport2','Security Check');
+
+ [
+  ['lesson1','airport1','Lesson 1 – Checking In'],
+  ['lesson2','airport2','Lesson 2 – Security Check']
+ ].forEach(([id,key,title])=>{
+  if(S.done[key]){
+   const button=document.getElementById(id);
+   button.style.background='var(--g)';
+   button.style.borderColor='var(--gd)';
+   button.style.color='#fff';
+   button.textContent='✓ '+title;
+  }
+ });
+}
 
 const lesson1=[
  // VOCABULARY
@@ -218,13 +256,24 @@ function shuffle(array){
  return a;
 }
 
-function startLesson(){
- lessonQueue=shuffle(lesson1);
+let currentLesson=lesson1;
+let currentLessonId='airport1';
+let currentLessonTitle='Checking In';
+
+function startLesson(
+ questions=lesson1,
+ id='airport1',
+ title='Checking In'
+){
+ currentLesson=questions;
+ currentLessonId=id;
+ currentLessonTitle=title;
+
+ lessonQueue=shuffle(currentLesson);
  lessonCorrect=0;
  lessonMistakes=0;
  showQuestion();
 }
-
 function showQuestion(){
  if(!lessonQueue.length){
   finishLesson();
@@ -240,9 +289,9 @@ function showQuestion(){
  <div class="top">
   <button class="w" id="exitLesson">✕</button>
   <div class="bar">
-   <i style="width:${lessonCorrect/lesson1.length*100}%"></i>
+  <i style="width:${lessonCorrect/currentLesson.length*100}%"></i>
   </div>
-  <b>${lessonCorrect}/${lesson1.length}</b>
+  <b>${lessonCorrect}/${currentLesson.length}</b>
  </div>
 
  <p class="note">${q.type}</p>
@@ -371,7 +420,7 @@ function checkLessonAnswer(){
  }
 
  document.querySelector('.bar i').style.width=
-  lessonCorrect/lesson1.length*100+'%';
+lessonCorrect/currentLesson.length*100+'%';
 
  btn.textContent='Fortsätt';
  btn.onclick=showQuestion;
@@ -411,8 +460,8 @@ function checkLessonAnswer(){
  }
 }
 function finishLesson(){
- const firstCompletion=!S.done.airport1;
- S.done.airport1=true;
+ const firstCompletion=!S.done[currentLessonId];
+S.done[currentLessonId]=true;
 
  if(firstCompletion){
   S.xp+=20;
@@ -424,10 +473,10 @@ function finishLesson(){
  <div style="text-align:center;margin-top:50px">
   <div style="font-size:80px">🏆</div>
   <h1>Lesson Complete!</h1>
-  <p>Checking In</p>
+<p>${currentLessonTitle}</p>
 
   <div class="card">
-   <h2>12/12 rätt</h2>
+   <h2>${lessonCorrect}/${currentLesson.length} rätt</h2>
    <p>🔄 ${lessonMistakes} misstag repeterade</p>
    <p>⭐ +${firstCompletion?20:0} XP</p>
   </div>
