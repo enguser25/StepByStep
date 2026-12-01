@@ -88,7 +88,16 @@ function home(){
  app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span>⭐ '+S.xp+'</span><span>🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><h2 class="sec">✈️ At the Airport</h2><button class="opt" id="lesson1" style="width:100%;margin-top:16px">✈️ Lesson 1 – Checking In</button>'+nav('home');
  bindNav();
  document.getElementById('lesson1').onclick=startLesson;
+
+if(S.done.airport1){
+ const button=document.getElementById('lesson1');
+ button.style.background='var(--g)';
+ button.style.borderColor='var(--gd)';
+ button.style.color='#fff';
+ button.textContent='✓ Lesson 1 – Checking In';
 }
+}
+
 
 const lesson1=[
  // VOCABULARY
