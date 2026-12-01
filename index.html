@@ -67,15 +67,259 @@ function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(em){EM=em;var all=rd('sbs:users')||{},old=rd('sbs');S=Object.assign(blank(),all[em]||(Object.keys(all).length==0&&old?old:{}));if(Object.keys(S.done).some(function(k){return/^\d+$/.test(k)}))S.done={};save()}
 function save(){if(!EM)return;var all=rd('sbs:users')||{};all[EM]=S;wr('sbs:users',all);wr('sbs:cur',EM)}
-function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t){
+ const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()==='en-us');
+ if(!voice){
+  alert('Ingen amerikansk röst finns tillgänglig.');
+  return;
+ }
+ const u=new SpeechSynthesisUtterance(t);
+ u.voice=voice;
+ u.lang='en-US';
+ u.rate=0.85;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(u);
+}
+speechSynthesis.getVoices();
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
 function home(){
- app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span>⭐ '+S.xp+'</span><span>🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><h2 class="sec">✈️ At the Airport</h2>'+nav('home');
+ app.innerHTML='<header><h1>StepByStep</h1><div class="stats"><span>⭐ '+S.xp+'</span><span>🔥 '+S.streak+'</span></div></header><div class="ban">'+mascot()+'<div><small>Nivå A2</small><b>Ett steg i taget</b></div></div><h2 class="sec">✈️ At the Airport</h2><button class="opt" id="lesson1" style="width:100%;margin-top:16px">✈️ Lesson 1 – Checking In</button>'+nav('home');
  bindNav();
+ document.getElementById('lesson1').onclick=startLesson;
 }
 
-function loginView(msg){
+const lesson1=[
+ // VOCABULARY
+ {type:'Vocabulary',q:'Vad betyder passport?',audio:'Passport',
+ options:['Pass','Biljett','Bagage'],answer:'Pass'},
+
+ {type:'Vocabulary',q:'Vad betyder boarding pass?',audio:'Boarding pass',
+ options:['Boardingkort','Resväska','Flygplats'],answer:'Boardingkort'},
+
+ {type:'Vocabulary',q:'Vad betyder luggage?',audio:'Luggage',
+ options:['Bagage','Pass','Flygplan'],answer:'Bagage'},
+
+ // CONVERSATION
+ {type:'Conversation',q:'May I see your passport, please?',
+ audio:'May I see your passport, please?',
+ options:['Sure! Here you go.','My flight leaves at nine.','I have two suitcases.'],
+ answer:'Sure! Here you go.'},
+
+ {type:'Conversation',q:'Do you have any luggage?',
+ audio:'Do you have any luggage?',
+ options:['Yes, I have one suitcase.','My name is Alex.','Here is my passport.'],
+ answer:'Yes, I have one suitcase.'},
+
+ {type:'Conversation',q:'Here is your boarding pass.',
+ audio:'Here is your boarding pass.',
+ options:['Thank you!','I am from Sweden.','I have two brothers.'],
+ answer:'Thank you!'},
+
+ // PRACTICE
+ {type:'Practice',q:'Vad heter resväska på engelska?',
+ options:['Suitcase','Passport','Airport'],answer:'Suitcase'},
+
+ {type:'Practice',q:'I have one ___.',
+ options:['suitcase','luggages','fly'],answer:'suitcase'},
+
+ {type:'Practice',q:'Vilken mening betyder "Här är mitt pass"?',
+ options:['Here is my passport.','Here is your passport.','Where is my passport?'],
+ answer:'Here is my passport.'},
+
+ // BUILD A SENTENCE
+ {type:'Build a Sentence',q:'Här är mitt pass.',
+ words:['Here','is','my','passport','your','luggage'],
+ answer:'Here is my passport'},
+
+ {type:'Build a Sentence',q:'Jag har en resväska.',
+ words:['I','have','one','suitcase','has','passport'],
+ answer:'I have one suitcase'},
+
+ {type:'Build a Sentence',q:'Var är mitt boardingkort?',
+ words:['Where','is','my','boarding','pass','your','are'],
+ answer:'Where is my boarding pass'}
+];
+
+let lessonQueue=[];
+let lessonCorrect=0;
+let lessonMistakes=0;
+let selectedAnswer=null;
+let sentence=[];
+let wordBank=[];
+
+function shuffle(array){
+ const a=[...array];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function startLesson(){
+ lessonQueue=shuffle(lesson1);
+ lessonCorrect=0;
+ lessonMistakes=0;
+ showQuestion();
+}
+
+function showQuestion(){
+ if(!lessonQueue.length){
+  finishLesson();
+  return;
+ }
+
+ const q=lessonQueue[0];
+ selectedAnswer=null;
+ sentence=[];
+ wordBank=shuffle(q.words||[]);
+
+ app.innerHTML=`
+ <div class="top">
+  <button class="w" id="exitLesson">✕</button>
+  <div class="bar">
+   <i style="width:${lessonCorrect/lesson1.length*100}%"></i>
+  </div>
+  <b>${lessonCorrect}/${lesson1.length}</b>
+ </div>
+
+ <p class="note">${q.type}</p>
+ <h2 style="margin:18px 0">${q.q}</h2>
+
+ ${q.audio?'<button class="btn alt" id="audio">🔊 Lyssna</button>':''}
+
+ ${q.type==='Conversation'?'<p class="note">Välj det bästa svaret.</p>':''}
+
+ ${q.type==='Build a Sentence'?`
+  <div class="card" id="sentence" style="min-height:90px"></div>
+  <div id="wordBank" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"></div>
+ `:`
+  <div class="opts">
+   ${shuffle(q.options).map(o=>`
+    <button class="opt answer">${o}</button>
+   `).join('')}
+  </div>
+ `}
+
+ <div class="fb" id="feedback"></div>
+ <button class="btn" id="checkAnswer" disabled>Kontrollera</button>
+ `;
+
+ document.getElementById('exitLesson').onclick=home;
+
+ const audio=document.getElementById('audio');
+ if(audio)audio.onclick=()=>say(q.audio);
+
+ if(q.type==='Build a Sentence'){
+  renderWords();
+ }else{
+  app.querySelectorAll('.answer').forEach(b=>{
+   b.onclick=()=>{
+    app.querySelectorAll('.answer').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    selectedAnswer=b.textContent;
+    document.getElementById('checkAnswer').disabled=false;
+   };
+  });
+ }
+
+ document.getElementById('checkAnswer').onclick=checkLessonAnswer;
+}
+
+function renderWords(){
+ const target=document.getElementById('sentence');
+ const bank=document.getElementById('wordBank');
+
+ target.innerHTML='';
+ bank.innerHTML='';
+
+ sentence.forEach((index,pos)=>{
+  const b=document.createElement('button');
+  b.className='opt';
+  b.textContent=wordBank[index];
+  b.onclick=()=>{
+   sentence.splice(pos,1);
+   renderWords();
+  };
+  target.appendChild(b);
+ });
+
+ wordBank.forEach((word,index)=>{
+  const b=document.createElement('button');
+  b.className='opt';
+  b.textContent=word;
+  b.disabled=sentence.includes(index);
+  b.style.opacity=b.disabled?'.35':'1';
+  b.onclick=()=>{
+   sentence.push(index);
+   renderWords();
+  };
+  bank.appendChild(b);
+ });
+
+ selectedAnswer=sentence.map(i=>wordBank[i]).join(' ');
+ document.getElementById('checkAnswer').disabled=!sentence.length;
+}
+
+function checkLessonAnswer(){
+ const q=lessonQueue.shift();
+ const correct=selectedAnswer===q.answer;
+ const fb=document.getElementById('feedback');
+ const btn=document.getElementById('checkAnswer');
+
+ app.querySelectorAll('.answer,#sentence button,#wordBank button').forEach(b=>{
+  b.disabled=true;
+ });
+
+ if(correct){
+  lessonCorrect++;
+  fb.style.color='var(--ok)';
+  fb.textContent='✓ Correct!';
+ }else{
+  lessonMistakes++;
+  lessonQueue.push(q);
+  fb.style.color='var(--bad)';
+  fb.textContent='Rätt svar: '+q.answer+'. Frågan kommer tillbaka.';
+ }
+
+ document.querySelector('.bar i').style.width=
+  lessonCorrect/lesson1.length*100+'%';
+
+ btn.textContent='Fortsätt';
+ btn.onclick=showQuestion;
+}
+
+function finishLesson(){
+ const firstCompletion=!S.done.airport1;
+ S.done.airport1=true;
+
+ if(firstCompletion){
+  S.xp+=20;
+ }
+
+ save();
+
+ app.innerHTML=`
+ <div style="text-align:center;margin-top:50px">
+  <div style="font-size:80px">🏆</div>
+  <h1>Lesson Complete!</h1>
+  <p>Checking In</p>
+
+  <div class="card">
+   <h2>12/12 rätt</h2>
+   <p>🔄 ${lessonMistakes} misstag repeterade</p>
+   <p>⭐ +${firstCompletion?20:0} XP</p>
+  </div>
+
+  <button class="btn" id="finish">Fortsätt</button>
+ </div>
+ `;
+
+ document.getElementById('finish').onclick=home;
+}
+ function loginView(msg){
  app.innerHTML='<header><h1>StepByStep</h1></header><div class="card"><h2 style="margin-bottom:8px">Logga in</h2><p class="note" style="text-align:left;margin:0 0 12px">Skriv din e-post så sparas dina framsteg. Använd samma e-post nästa gång för att fortsätta där du slutade.</p><label for="em" style="font-weight:800">E-post</label><input id="em" type="email" autocomplete="email" inputmode="email" style="width:100%;padding:12px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><div id="turnstile-container" style="margin-top:16px"></div><div class="fb no" id="er" aria-live="polite"></div><button class="btn" id="li" disabled>Logga in</button></div><p class="note">Dina framsteg sparas bara i den här webbläsaren. E-posten verifieras inte.</p>';
  var btn=document.getElementById('li'),er=document.getElementById('er'),container=document.getElementById('turnstile-container'),token='',widget,busy=false;
  er.textContent=msg||'';
