@@ -158,7 +158,9 @@ function home(){
    title="Lesson 2 – Security Check"
    aria-label="Lesson 2 – Security Check">📖</button>
 
-  <button class="lesson-node" disabled>🔒</button>
+<button class="lesson-node" id="lesson3"
+ title="Lesson 3 – Finding Your Gate"
+ aria-label="Lesson 3 – Finding Your Gate">🧭</button>
 
   <button class="lesson-node" disabled>🔒</button>
 
@@ -176,10 +178,12 @@ function home(){
 
  document.getElementById('lesson2').onclick=
   ()=>startLesson(lesson2,'airport2','Security Check');
-
+document.getElementById('lesson3').onclick=
+ ()=>startLesson(lesson3,'airport3','Finding Your Gate');
  [
   ['lesson1','airport1'],
-  ['lesson2','airport2']
+  ['lesson2','airport2'],
+['lesson3','airport3']
  ].forEach(([id,key])=>{
   if(S.done[key]){
    document.getElementById(id)
@@ -292,6 +296,62 @@ let lessonQueue=[];
  words:['Where','are','my','shoes','is','your'],
  answer:'Where are my shoes'}
 ];
+
+ 
+const lesson3=[
+ // VOCABULARY
+ {type:'Vocabulary',q:'Vad betyder gate?',audio:'Gate',
+ options:['Utgång till flygplanet','Resväska','Biljett'],
+ answer:'Utgång till flygplanet'},
+
+ {type:'Vocabulary',q:'Vad betyder delayed?',audio:'Delayed',
+ options:['Försenad','Inställd','Redo'],answer:'Försenad'},
+
+ {type:'Vocabulary',q:'Vad betyder departure?',audio:'Departure',
+ options:['Avgång','Ankomst','Bagage'],answer:'Avgång'},
+
+ // CONVERSATION
+ {type:'Conversation',q:'Excuse me, where is Gate B12?',
+ audio:'Excuse me, where is Gate B12?',
+ options:['It is next to the coffee shop.','I have two bags.','Yes, I have my passport.'],
+ answer:'It is next to the coffee shop.'},
+
+ {type:'Conversation',q:'Is our flight on time?',
+ audio:'Is our flight on time?',
+ options:['Yes, it is.','It is my suitcase.','No, I am not hungry.'],
+ answer:'Yes, it is.'},
+
+ {type:'Conversation',q:'What time does our flight leave?',
+ audio:'What time does our flight leave?',
+ options:['At three thirty.','At Gate B12.','To New York.'],
+ answer:'At three thirty.'},
+
+ // PRACTICE
+ {type:'Practice',q:'Vad betyder "on time"?',
+ options:['I tid','För tidigt','Försenad'],answer:'I tid'},
+
+ {type:'Practice',q:'Our flight is delayed. We need to ___.',
+ options:['wait','sleeping','left'],answer:'wait'},
+
+ {type:'Practice',q:'Vilken mening betyder "Var är terminalen"?',
+ options:['Where is the terminal?','Where is the airport?','Where is my suitcase?'],
+ answer:'Where is the terminal?'},
+
+ // BUILD A SENTENCE
+ {type:'Build a Sentence',q:'Var är vår gate?',
+ words:['Where','is','our','gate','are','my'],
+ answer:'Where is our gate'},
+
+ {type:'Build a Sentence',q:'Vårt flyg är försenat.',
+ words:['Our','flight','is','delayed','are','gate'],
+ answer:'Our flight is delayed'},
+
+ {type:'Build a Sentence',q:'Flyget avgår klockan nio.',
+ words:['The','flight','leaves','at','nine','leave','in'],
+ answer:'The flight leaves at nine'}
+];
+
+
 let lessonCorrect=0;
 let lessonMistakes=0;
 let selectedAnswer=null;
